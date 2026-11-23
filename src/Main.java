@@ -36,8 +36,55 @@ void main() {
     List<String> FirstLetters = names.stream().map(name -> name.substring(0, 1)).collect(Collectors.toList());
     System.out.println(FirstLetters);
 
+
+
+
+    /*
+
     List<String> collectJoin = Collections.singletonList(String.join(", ", names));
+    System.out.println(collectJoin);*/
+
+    long count =  names.stream().filter(name -> name.length()>3).count();
+    System.out.println(count);
+
+    long count2 = names.stream().filter(name -> name.startsWith("A")).count();
+    System.out.println(count2);
+
+    long count3 = names.stream().filter(name -> name.contains("e")).count();
+    boolean result = names.stream().anyMatch(name -> name.contains("e"));
+    System.out.println(result);
+
+
+    String collectJoin = names.stream().collect(Collectors.joining(", "));
     System.out.println(collectJoin);
+
+    Optional<String> o1 = Optional.of("Ahoj");
+    Optional<String> empty = Optional.empty();
+
+    Optional<String> name = Optional.of("Honza");
+    Optional<String> o2 = Optional.empty();
+
+
+    String a = name.orElse("nic");
+    String b = empty.orElse("nic");
+
+    name.ifPresent(n -> System.out.println("Jméno:" + n));
+
+    String uppper = name.map(String::toUpperCase).orElse("NIC");
+    System.out.println(uppper);
+
+
+        Optional<String> o3 = names.stream()
+                .filter(n -> n.length() > 3)
+                .findFirst();
+
+        o3.ifPresent(System.out::println);
+
+
+        names.stream()
+                .filter(n -> n.length() > 3)
+                .limit(3)
+                .forEach(System.out::println);
 
 
 
