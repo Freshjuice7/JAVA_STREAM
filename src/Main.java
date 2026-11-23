@@ -8,4 +8,38 @@ void main() {
     cisla.stream()
             .filter(x -> x % 2 == 0)
             .forEach(System.out::println);
+
+
+    IntStream.rangeClosed(10, 20).filter(x -> x % 3== 0).forEach(System.out::println);
+
+ /*   OptionalDouble cisla2 = IntStream.range(10, 20).filter(x -> x % 3== 0).average();
+    cisla2.ifPresent(System.out::println);     //druhé řešení */
+
+    double avg = IntStream.rangeClosed(10, 20).average().orElse(0.0);
+    System.out.println(avg);
+
+
+
+
+    List<String> names = Arrays.asList("Anna", "Petr", "Karel");
+    names.stream()
+            .map(String::length)
+            .forEach(System.out::println);
+
+
+
+    List<String> names2 = names.stream().filter(x -> x.length() >= 4).map(String::toUpperCase).toList();
+    System.out.println(names2);
+
+    List<String> aNames = names.stream().filter(name -> name.startsWith("A")).toList();
+
+    List<String> FirstLetters = names.stream().map(name -> name.substring(0, 1)).collect(Collectors.toList());
+    System.out.println(FirstLetters);
+
+    List<String> collectJoin = Collections.singletonList(String.join(", ", names));
+    System.out.println(collectJoin);
+
+
+
+
 }
