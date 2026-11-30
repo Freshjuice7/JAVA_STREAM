@@ -87,6 +87,67 @@ void main() {
                 .forEach(System.out::println);
 
 
+    names.stream()
+            .sorted(Comparator.comparing(String::length))
+            .forEach(System.out::println);
+
+
+    List<Person> listik = new ArrayList<>();
+    listik.add(new Person("Karel",35));
+    listik.add(new Person("Honza",24));
+    listik.add(new Person("Jarmila",56));
+    listik.add(new Person("Jitka",42));
+    listik.add(new Person("Martin",26));
+    listik.add(new Person("David",59));
+    listik.add(new Person("Dan",36));
+    listik.add(new Person("Pavel",15));
+    listik.add(new Person("Kryštof",13));
+    listik.add(new Person("Prosinec",24));
+
+    Predicate<Person> vek = i -> i.getVek() >18;
+    Predicate<Person> vekLess = i -> i.getVek() <=18;
+    listik.stream()
+            .filter(vek)
+            .sorted(Comparator.comparing(Person::getName))
+            .forEach(System.out::println);
+
+    double prumVek = listik.stream().mapToInt(Person::getVek).average().orElse(0.0);
+    System.out.println(prumVek);
+
+    List<Person> moreThen18 = listik.stream()
+            .filter(vek)
+            .toList();
+
+    List<Person> lessThen18 = listik.stream()
+            .filter(vekLess)
+            .toList();
+
+    System.out.println(moreThen18);
+    System.out.println(lessThen18);
+
+
+    //Predicate
+    Predicate<Integer> sude = i -> i % 2 == 0;
+    IntStream.rangeClosed(1,10).filter(sude::test).forEach(System.out::println);
+
+    int cislo = 5;
+    Function<Integer,String>neco = s -> "Číslo: " + s;
+    System.out.println(neco.apply(cislo));
+
+    List<Integer> listikCisel = List.of(1,2,3,4,5);
+    listikCisel.stream()
+            .map(neco)
+            .forEach(System.out::println);
+
+
+    Consumer<Integer> konzumace = i -> System.out.println("["+i+"]");
+    konzumace.accept(10);
+
+
+    List<Integer> listr = List.of(3,7,10);
+    listr.forEach(konzumace::accept);
+
+
 
 
 }
